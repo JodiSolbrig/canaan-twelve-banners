@@ -58,6 +58,8 @@ function makePlayer(
     judgePowerExpires: 0,
     judgeArmed: null,
     rescueArmed: false,
+    stance: 'driveOut',
+    snares: 0,
     peekedCrisis: null,
     peekedTrack: null,
   };

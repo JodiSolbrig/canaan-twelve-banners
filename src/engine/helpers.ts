@@ -442,7 +442,9 @@ export type GoodsSource =
   | 'income'
   | 'zone'
   /** Levi's due from a Provision Champion. */
-  | 'tithe';
+  | 'tithe'
+  /** What a remnant pays a tribe that made peace with it — see `snare.ts`. */
+  | 'tribute';
 
 /** Which sources each tribe's once-per-game doubler will fire on. */
 const DOUBLER: Partial<Record<TribeId, { name: string; sources: GoodsSource[] }>> =
@@ -455,7 +457,7 @@ const DOUBLER: Partial<Record<TribeId, { name: string; sources: GoodsSource[] }>
     // "after gaining Goods from any source, gain that many again"
     Zebulun: {
       name: 'Profitable Venture',
-      sources: ['action', 'champion', 'spoil', 'income', 'zone', 'tithe'],
+      sources: ['action', 'champion', 'spoil', 'income', 'zone', 'tithe', 'tribute'],
     },
   };
 

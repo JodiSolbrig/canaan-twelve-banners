@@ -97,7 +97,7 @@ describe('what gets doubled', () => {
 
   it("respects Asher's narrower card — actions and Championships only", () => {
     const fires: GoodsSource[] = ['action', 'champion'];
-    const holds: GoodsSource[] = ['spoil', 'income', 'zone'];
+    const holds: GoodsSource[] = ['spoil', 'income', 'zone', 'tithe', 'tribute'];
     for (const source of fires) {
       const { state, me } = armed('Asher');
       const s = grantGoods(state, me, 2, source);
@@ -113,7 +113,15 @@ describe('what gets doubled', () => {
   });
 
   it("honours Zebulun's 'any source'", () => {
-    const every: GoodsSource[] = ['action', 'champion', 'spoil', 'income', 'zone'];
+    const every: GoodsSource[] = [
+      'action',
+      'champion',
+      'spoil',
+      'income',
+      'zone',
+      'tithe',
+      'tribute',
+    ];
     for (const source of every) {
       const { state, me } = armed('Zebulun');
       const s = grantGoods(state, me, 2, source);

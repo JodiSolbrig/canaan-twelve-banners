@@ -31,6 +31,7 @@ export function EndScreen({ state, onRematch, onSetup }: Props) {
       return p.tribe;
     }) ?? [];
   const reason = endReason(state);
+  const { snareGloryPenalty } = state.tuningSnapshot;
 
   // Prefer recent history first (log is already newest-first)
   const chronicle = state.log;
@@ -70,6 +71,8 @@ export function EndScreen({ state, onRematch, onSetup }: Props) {
                   <div className="stats">
                     F{p.resources.faith} W{p.resources.warriors} G{p.resources.goods}{' '}
                     (Σ{resources}) · Leader {p.leaderLevel}/3
+                    {p.snares > 0 &&
+                      ` · Snares ${p.snares} (−${p.snares * snareGloryPenalty} Glory)`}
                   </div>
                 </div>
                 <div className="stats" style={{ textAlign: 'right' }}>

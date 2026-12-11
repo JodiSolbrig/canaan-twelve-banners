@@ -128,6 +128,17 @@ export type PlayerState = {
   judgeArmed: { power: OppressorId; track: TrackId } | null;
   /** Level III covenant rescue declared this round, to cancel one failure. */
   rescueArmed: boolean;
+  /**
+   * This generation's answer to the tribe's remnant, played face down with
+   * Influence and turned over at the Reveal. Resets to `driveOut` every round —
+   * making peace is a choice a tribe has to keep making.
+   */
+  stance: RemnantStance;
+  /**
+   * Snares held: one for every generation this tribe made peace, less any it
+   * has since driven out. See `src/engine/snare.ts`.
+   */
+  snares: number;
   /** Peeked crisis cards for UI */
   peekedCrisis: CrisisCardDef[] | null;
   /**
@@ -161,6 +172,31 @@ export type OppressorDef = {
   deliverer: string;
   /** Display text for the one-shot the Judge receives. */
   judgePower: string;
+};
+
+/**
+ * What a tribe does about the peoples left in its land this generation.
+ * `driveOut` is the faithful default and costs nothing; `makePeace` takes
+ * tribute and a Snare.
+ */
+export type RemnantStance = 'driveOut' | 'makePeace';
+
+/** The people a tribe failed to drive out. Data lives in `src/data/remnants.ts`. */
+export type RemnantDef = {
+  tribe: TribeId;
+  /** Reads after "makes peace with", e.g. "the Jebusites of Jerusalem". */
+  name: string;
+  /** The places the source names. */
+  places: string[];
+  /** What the source says, paraphrased. */
+  account: string;
+  reference: string;
+  /**
+   * How directly the source attests it. `judges1`: Judges 1 states the tribe did
+   * not drive them out. `allotment`: allotted to the tribe, and shown in foreign
+   * hands elsewhere.
+   */
+  basis: 'judges1' | 'allotment';
 };
 
 /**
@@ -317,6 +353,8 @@ export type StandardActionType =
   | 'convert'
   | 'rest'
   | 'cryOut'
+  /** Spend Warriors to remove a Snare. Not the `driveOut` stance card. */
+  | 'driveOutSnare'
   | 'pass';
 
 export type PlayerAction =
@@ -358,6 +396,12 @@ export type PlayerAction =
         covenantDelta: 1 | -1;
       };
     }
+  /**
+   * Choose this generation's stance toward your remnant. Declared on your turn
+   * in the opening phase, face down; it does not end the turn and may be changed
+   * until the turn does.
+   */
+  | { type: 'declareStance'; stance: RemnantStance }
   /** Spend the one-shot a deliverance left you. */
   | {
       type: 'judgePower';

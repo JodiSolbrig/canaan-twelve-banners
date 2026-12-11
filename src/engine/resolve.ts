@@ -33,6 +33,7 @@ import {
   updatePlayer,
 } from './helpers';
 import { startRound } from './round';
+import { reckonSnares, revealStances, settleStances } from './snare';
 import type { GameState, TrackId, TrackResolution, TribeId } from './types';
 
 /**
@@ -50,7 +51,9 @@ export function revealTokens(state: GameState): GameState {
     currentActorIndex: 0,
   };
   s = addLog(s, 'Influence revealed.', 'info');
-  return s;
+  // The stances toward the remnant were played face down with the Influence,
+  // and turn over with it.
+  return revealStances(s);
 }
 
 /**
@@ -581,6 +584,11 @@ export function resolveRound(state: GameState): GameState {
   }
 
   s = moveCovenantForGeneration(s, results);
+
+  // The Snare: tribute, Snares, and the rebuke at Bochim. Settled before the
+  // zone checks below so a drop here can tip the generation into Warning,
+  // Judgment or the hand of an Oppressor like any other.
+  s = settleStances(s);
 
   // Warning zone
   const zone = covenantZone(s.covenant, tuning);
@@ -1182,6 +1190,10 @@ export function endGame(state: GameState): GameState {
     // Broken Covenant (0–1) carries no Glory penalty: its Loyalty losses were
     // already applied during resolution and the rules say to "score as normal".
   }
+
+  // Snares still held are paid for last, so the Covenant bonus above cannot be
+  // used to hide them.
+  s = reckonSnares(s);
 
   const ranked = rankPlayers(s.players);
   const top = ranked[0]!;

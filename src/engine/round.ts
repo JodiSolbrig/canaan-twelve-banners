@@ -15,6 +15,7 @@ import {
   oppressionSeverity,
   shuffle,
 } from './helpers';
+import { collectOppressionToll } from './snare';
 import type { GameState } from './types';
 
 /** Prepare state for the current `state.round` and enter crisisReveal (or crisisChoice). */
@@ -36,6 +37,7 @@ export function startRound(state: GameState): GameState {
       pendingZoneUnique: null,
       judgeArmed: null,
       rescueArmed: false,
+      stance: 'driveOut',
       alliance: null,
       peekedCrisis: null,
       peekedTrack: null,
@@ -73,6 +75,8 @@ export function startRound(state: GameState): GameState {
         `The Cry needs ${cryThreshold(s)} Faith; ${oppression.cryPool} given.`,
       'crisis',
     );
+    // Taken after income, so a tribe always has something for it to take.
+    s = collectOppressionToll(s);
     return { ...s, phase: 'crisisReveal', currentActorIndex: 0 };
   }
 

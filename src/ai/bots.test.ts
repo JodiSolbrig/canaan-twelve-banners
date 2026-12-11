@@ -21,6 +21,7 @@ import type {
   PlacementPlan,
   SpendableResource,
   TrackId,
+  TribeId,
 } from '../engine/types';
 import { currentActor } from '../engine';
 import { stepBot } from './botStep';
@@ -242,5 +243,89 @@ describe('a refused free action must not spin', () => {
       cur = next;
     }
     expect(cur.phase !== 'action' || currentActor(cur)?.id !== bot).toBe(true);
+  });
+});
+
+describe('a bot and its remnant', () => {
+  const TABLE: TribeId[] = ['Judah', 'Asher', 'Benjamin', 'Levi'];
+
+  /** A table where every seat is a bot, so whoever is up will act. */
+  function botTable(opts: Partial<Parameters<typeof scenario>[0]> = {}): GameState {
+    const s = scenario({ tribes: TABLE, crisisId: null, ...opts });
+    return { ...s, players: s.players.map((p) => ({ ...p, isHuman: false })) };
+  }
+
+  /** Every seat's opening choice, across the generations a game runs for. */
+  function openingChoices(build: (round: number) => GameState) {
+    const choices: Array<{ state: GameState; tribe: TribeId; type: string }> = [];
+    for (let round = 1; round <= 10; round++) {
+      const base = build(round);
+      base.players.forEach((p, seat) => {
+        const state = { ...base, currentActorIndex: seat };
+        const action = chooseBotAction(state);
+        if (action) choices.push({ state, tribe: p.tribe, type: action.type });
+      });
+    }
+    return choices;
+  }
+
+  it('is sometimes tempted to make peace', () => {
+    const choices = openingChoices((round) => botTable({ round }));
+    expect(choices.some((c) => c.type === 'declareStance')).toBe(true);
+  });
+
+  it('puts its stance down AND still places its Influence', () => {
+    const tempted = openingChoices((round) => botTable({ round })).find(
+      (c) => c.type === 'declareStance',
+    )!;
+    const actor = currentActor(tempted.state)!.id;
+
+    const declared = stepBot(tempted.state);
+    expect(playerOf(declared, actor).stance).toBe('makePeace');
+    expect(currentActor(declared)!.id).toBe(actor);
+
+    // The card is down, so the next step is the placement itself.
+    expect(chooseBotAction(declared)?.type).toBe('confirmPlacement');
+    expect(currentActor(stepBot(declared))?.id).not.toBe(actor);
+  });
+
+  it('never is when it has no remnant', () => {
+    const choices = openingChoices((round) => botTable({ round }));
+    expect(
+      choices.filter((c) => c.tribe === 'Levi' && c.type === 'declareStance'),
+    ).toEqual([]);
+  });
+
+  it('never is under an Oppressor, when the toll would start at once', () => {
+    const choices = openingChoices((round) =>
+      withOppression(botTable({ round }), 'midian'),
+    );
+    expect(choices.filter((c) => c.type === 'declareStance')).toEqual([]);
+  });
+
+  it('never is when the Snare is switched off', () => {
+    const choices = openingChoices((round) =>
+      botTable({ round, tuning: { snareEnabled: false } }),
+    );
+    expect(choices.filter((c) => c.type === 'declareStance')).toEqual([]);
+  });
+
+  it('gives the same answer every time it is asked', () => {
+    const s = botTable({ round: 3 });
+    const first = JSON.stringify(chooseBotAction(s));
+    for (let i = 0; i < 20; i++) {
+      expect(JSON.stringify(chooseBotAction(s))).toBe(first);
+    }
+  });
+
+  it('drives a Snare out once an Oppressor is taking its toll', () => {
+    let s = withOppression(botTable({ phase: 'action' }), 'midian');
+    const bot = idAt(s, 1);
+    s = { ...s, currentActorIndex: 1 };
+    s = patchPlayer(s, bot, { snares: 1 });
+    // No Faith, so crying out is not an option and the Snare is the next concern.
+    s = setResources(s, bot, { faith: 0, warriors: 4 });
+
+    expect(chooseBotAction(s)).toEqual({ type: 'standard', action: 'driveOutSnare' });
   });
 });

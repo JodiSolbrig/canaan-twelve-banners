@@ -270,6 +270,7 @@ export default function App() {
         thresholds={
           state?.tuningSnapshot.leaderUnlockGlory ?? tuning.leaderUnlockGlory
         }
+        tuning={state?.tuningSnapshot ?? tuning}
       />
     </div>
   );

@@ -4,9 +4,9 @@
  */
 import { describe, expect, it } from 'vitest';
 import { chooseBotAction } from '../ai/bots';
+import { stepBot } from '../ai/botStep';
 import { CRISIS_CARDS } from '../data/gameData';
 import { createGame } from './createGame';
-import { currentActor } from './helpers';
 import { dispatch } from './index';
 import type { GameState, TribeId } from './types';
 
@@ -27,7 +27,11 @@ const ALL_TRIBES: TribeId[] = [
 ];
 
 function playToEnd(state: GameState, maxSteps = 4000): GameState {
-  let s = state;
+  // Treat every seat as a bot so the whole table plays itself.
+  let s: GameState = {
+    ...state,
+    players: state.players.map((p) => ({ ...p, isHuman: false })),
+  };
   for (let step = 0; step < maxSteps; step++) {
     if (s.phase === 'gameEnd') return s;
 
@@ -50,22 +54,9 @@ function playToEnd(state: GameState, maxSteps = 4000): GameState {
       continue;
     }
 
-    const action = chooseBotAction({
-      ...s,
-      // Treat every seat as a bot so the whole table plays itself.
-      players: s.players.map((p) => ({ ...p, isHuman: false })),
-    });
-
-    const before = s;
-    s = action ? dispatch(s, action) : s;
-
-    if (s === before || (s.phase === before.phase && currentActor(s)?.id === currentActor(before)?.id)) {
-      // Never let a rejected action stall the round — same fallback the UI uses.
-      s =
-        before.phase === 'placement'
-          ? dispatch(before, { type: 'confirmPlacement', plan: {} })
-          : dispatch(before, { type: 'standard', action: 'pass' });
-    }
+    // The same runner the app uses, so a rejected action can never stall here
+    // in a way it would not stall there.
+    s = stepBot(s);
   }
   throw new Error(`Game did not finish within ${maxSteps} steps`);
 }

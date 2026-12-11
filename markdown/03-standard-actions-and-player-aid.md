@@ -46,6 +46,11 @@ can spend its action on a second placement.
    oppression breaks and a Judge is raised from the least among the tribes.  
    See *The Cycle of the Judges* in `02-crisis-cards-and-covenant.md`.
 
+8. **Drive Out a Snare** *(only while you hold one)*  
+   Spend 2 Warriors → Remove 1 Snare.  
+   Not the Drive Them Out stance card, which costs nothing and removes nothing.  
+   See *The Snare* in `02-crisis-cards-and-covenant.md`.
+
 **Notes**
 - Unique Actions (printed on your Tribe Board) replace the standard action for that round unless the card specifically says otherwise.
 - Some Leader upgrades and Crisis cards modify these actions.
@@ -200,8 +205,8 @@ Faith • Warriors • Goods • Loyalty • Glory • Influence Tokens
 
 **Generation Sequence**
 1. Collect income (generations 2+), then draw & reveal 1 Crisis — or face the standing Oppressor  
-2. Place Influence (face-down) + take 1 Standard, Unique or Judge Action  
-3. **Reveal all Influence** — then, before anything is scored, spend any
+2. Place Influence and one stance card (face-down) + take 1 Standard, Unique or Judge Action  
+3. **Reveal all Influence and stance cards** — then, before anything is scored, spend any
    after-the-reveal abilities (Samson's shift, a covenant rescue, the Judge
    powers that read the board)  
 4. Determine Champions and resolve each track  
@@ -215,7 +220,8 @@ Faith • Warriors • Goods • Loyalty • Glory • Influence Tokens
 • **Pray** — Rest → 2 Faith  *or*  1 Goods → 1 Faith + 1 Loyalty  
 • **Convert** — 2 of one resource → 1 of another (see rates above)  
 • **Rest & Recover** — Gain 1 Loyalty + peek at top Crisis card  
-• **Cry Out** *(under oppression only)* — pay Faith into the shared Cry
+• **Cry Out** *(under oppression only)* — pay Faith into the shared Cry  
+• **Drive Out a Snare** *(holding one)* — 2 Warriors → remove 1 Snare
 
 **Tracks & affinity**  
 Military ← **Warriors** • Moral ← **Faith** • Provision ← **Goods**  
@@ -241,5 +247,12 @@ Every **Supply** contributor: +1 matching resource (spoil).
 0: Broken (lose 2 Loyalty each + final-generation clock)  
 **At 5 or below**, Israel is sold into the hand of an Oppressor.
 
+**The Snare**  
+Stance card, face down with Influence: **Drive Them Out** or **Make Peace**  
+Make Peace = +3 Goods and 1 Snare (Levi has no remnant and cannot)  
+2+ tribes make peace the same generation → Covenant −1 (Bochim)  
+Under an Oppressor: 1 Goods per Snare each generation (Warriors if none; never Faith)  
+Game end: −1 Glory per Snare
+
 **Winning**  
-Highest Glory at game end. Loyalty is the primary tie-breaker.
+Highest Glory at game end, after Snares are paid for. Loyalty is the primary tie-breaker.

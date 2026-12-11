@@ -20,6 +20,7 @@ Manasseh, and landless Levi is included as the Covenant guardian. See
 - 3 Track boards: Military, Moral, Provision
 - Covenant Meter track (0–10) + marker
 - 14 Crisis Modifier cards
+- 2 stance cards per player (Drive Them Out, Make Peace) and Snare tokens
 - This rules reference / player aid
 
 ### Resources
@@ -32,8 +33,8 @@ Manasseh, and landless Levi is included as the Covenant guardian. See
 
 ### Round Sequence
 1. Collect income (generations 2+), then draw & reveal 1 Crisis card — or face the standing Oppressor
-2. Players in turn order: Place Influence tokens (face-down) **and** take one Standard Action **or** Unique Action
-3. Reveal all Influence → determine Champions of each track
+2. Players in turn order: Place Influence tokens and one stance card (face-down) **and** take one Standard Action **or** Unique Action
+3. Reveal all Influence and stance cards → determine Champions of each track
 4. Resolve tracks (success or failure) → apply Covenant Meter changes and any Crisis effects
 5. Award Champion rewards + resolve end-of-round effects
 6. Discard the Crisis card, clean up tokens, proceed to next round
@@ -71,6 +72,8 @@ After the free placement, players choose **one** of the following (or their Uniq
 - Pray / Seek the Lord
 - Convert / Bargain
 - Rest & Recover
+- Cry Out *(only under an Oppressor)*
+- Drive Out a Snare *(only while holding one)*
 
 ### Unique Actions & Leader Upgrades
 Each tribe has one Unique Action printed on its board and a three-step Leader Progression.  
@@ -93,6 +96,16 @@ to 8, and a **Judge is raised from the least among the tribes** — the player w
 the lowest Glory. The following round is one of **rest**, with no Crisis.  
 Full details in `02-crisis-cards-and-covenant.md`.
 
+### The Snare
+Every tribe but Levi left a **remnant** in its land (Judges 1:19–36). Each
+generation, with your Influence, play a stance card face down: **Drive Them
+Out**, or **Make Peace** for **3 Goods** and a **Snare**. If **two or more**
+tribes make peace in the same generation the Covenant drops 1 (Bochim, Judges
+2:1–5). While an Oppressor stands, each Snare costs **1 Goods** every
+generation; at game end each costs **1 Glory**. The **Drive Out a Snare**
+action removes one for 2 Warriors.  
+Full details in `02-crisis-cards-and-covenant.md`.
+
 ### Crisis Modifier Deck
 14 narrative cards. One is revealed each round and modifies the round’s conditions.  
 Full card list and effects in `02-crisis-cards-and-covenant.md` and `csv/crisis_cards.csv`.
@@ -102,7 +115,7 @@ See `04-setup-scoring-and-scaling.md` for complete first-round setup, starting r
 
 ### End Game & Scoring
 Standard length: **10 generations** — a round is a generation, not a season.  
-Primary score = Glory.  
+Primary score = Glory, after each Snare still held has cost 1 Glory.  
 Tie-breakers: Loyalty → total remaining resources → most Championships.  
 Optional end-of-game Covenant bonus/penalty applies.  
 Full details in `04-setup-scoring-and-scaling.md`.

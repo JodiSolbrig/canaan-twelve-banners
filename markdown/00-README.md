@@ -32,10 +32,11 @@ interchangeable.
 - `csv/unique_actions.csv` — Clean unique action list for card generation
 - `csv/starting_resources.csv` — Quick reference starting values
 - `csv/tribe_income.csv` — Per-round income per tribe (rounds 2+)
+- `csv/remnants.csv` — The people each tribe failed to drive out, with references (the Snare)
 
 #### Markdown Rules
 - `markdown/01-tribes-and-leaders.md` — All 13 tribes + leader progressions
-- `markdown/02-crisis-cards-and-covenant.md` — Crisis deck + Covenant Meter thresholds
+- `markdown/02-crisis-cards-and-covenant.md` — Crisis deck + Covenant Meter thresholds + the Snare
 - `markdown/03-standard-actions-and-player-aid.md` — Core actions + printable aid
 - `markdown/04-setup-scoring-and-scaling.md` — First-round setup, end-game scoring, player count notes
 - `markdown/05-full-rules-reference.md` — Compiled single-document rules reference
@@ -53,6 +54,7 @@ interchangeable.
 - Exact Covenant Meter thresholds and effects
 - Standard Tribe Actions + Player Aid
 - First-round setup + end-game scoring
+- The Snare — remnants for twelve tribes, stance cards, Bochim, the toll
 
 **Still useful for later**
 - Physical component list & layout recommendations
@@ -65,5 +67,6 @@ interchangeable.
 3. Start with a 4–6 player paper prototype using the player aid and Crisis cards.
 
 Source: Book of Judges as primary authority. All named leaders are biblically attested.  
+Remnants cite chapter and verse; where Judges 1 is silent the source and its weight are stated (see `02`, *The Snare*).  
 Created for Canaan: Tribes of the Covenant – Twelve Banners redesign.  
 Date: July 2026

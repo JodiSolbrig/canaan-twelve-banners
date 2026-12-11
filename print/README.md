@@ -50,10 +50,11 @@ layers to multi-line.
 | `judge-cards.csv` | 6 | Judge one-shots | Poker 2.5×3.5 |
 | `tribe-boards.csv` | 13 | Tribe boards | Mat 6×9, or Jumbo card |
 | `leader-cards.csv` | 39 | Leader upgrades | Mini 1.75×2.5 |
+| `stance-cards.csv` | 2 | Stance cards, 6 of each | Mini 1.75×2.5 |
 | `player-aid.csv` | 2 | Player aid, double sided | Tarot 2.75×4.75 |
-| `reference-cards.csv` | 3 | Shared reference | Poker 2.5×3.5 |
-| `bill-of-materials.csv` | 17 | Everything in the box, including punchouts and cubes | — |
-| `art-manifest.csv` | 42 | One row per art asset, with a prompt | — |
+| `reference-cards.csv` | 4 | Shared reference | Poker 2.5×3.5 |
+| `bill-of-materials.csv` | 19 | Everything in the box, including punchouts and cubes | — |
+| `art-manifest.csv` | 43 | One row per art asset, with a prompt | — |
 
 `leader-cards.csv` is optional — the same three upgrades are already printed on
 the tribe board. Cards are nicer if you want players to physically take an
@@ -73,6 +74,12 @@ glance the way they can read the screen.
 screens. Build your placement behind the screen, then everyone reveals at once.
 Face-down tokens on the board would work too, but they hide the Banner/Supply
 face — which is exactly the information the reveal is supposed to deliver.
+
+**Stance cards are hidden; Snares are not.** Each player holds two stance cards
+and plays one face down with their Influence — behind the screen works. Both come
+back to hand at clean-up. The Snare tokens a tribe has taken sit face up on its
+board for the whole table to count. The remnant a tribe answers for is printed on
+its board (the `remnant*` columns of `tribe-boards.csv`), not on a card.
 
 ## Board
 

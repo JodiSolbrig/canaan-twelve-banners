@@ -7,6 +7,7 @@ import {
   oppressionSeverity,
   trackZone,
 } from '../engine/helpers';
+import { stancesRevealed } from '../engine/snare';
 import type { GameState, TrackId } from '../engine/types';
 import { HELP, TRACK_AFFINITY } from './helpText';
 import { formatLeaderTip } from './leaderHelp';
@@ -224,6 +225,9 @@ export function PlayersStrip({
                       ))}
                     </span>
                     Leader {p.leaderLevel}/3 · Champs {p.championships}
+                    {stancesRevealed(state) && p.stance === 'makePeace' && (
+                      <span className="snare-badge">Made peace</span>
+                    )}
                     {p.judgePower && (
                       <span className="judge-badge">
                         {OPPRESSOR_BY_ID[p.judgePower].deliverer}
@@ -231,9 +235,12 @@ export function PlayersStrip({
                     )}
                   </div>
                 </div>
-                <div className="stats" style={{ textAlign: 'right' }}>
+                <div className="stats" style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                   <div>Glory {p.resources.glory}</div>
                   <div>Loyalty {p.resources.loyalty}</div>
+                  {p.snares > 0 && (
+                    <div className="snare-count held">Snares {p.snares}</div>
+                  )}
                 </div>
               </div>
             </Tip>

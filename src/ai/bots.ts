@@ -13,6 +13,7 @@ import {
   getPlayer,
   getTrackTotals,
   isBannerToken,
+  openingPhase,
   oppressionSeverity,
   plannedTokenCount,
   planTotal,
@@ -28,6 +29,7 @@ import {
   canWiseCounsel,
   supplyOnTrack,
 } from '../engine/resolve';
+import { canMakePeace } from '../engine/snare';
 import type {
   GameState,
   OppressorId,
@@ -93,6 +95,13 @@ export function chooseBotAction(state: GameState): PlayerAction | null {
     }
   }
 
+  // The stance toward the remnant goes down with the Influence. `wantsPeace` is
+  // deterministic, so once the declaration has landed this is not asked again.
+  if (state.phase === openingPhase(state)) {
+    const stance = wantsPeace(state, actor) ? 'makePeace' : 'driveOut';
+    if (actor.stance !== stance) return { type: 'declareStance', stance };
+  }
+
   if (state.phase === 'placement') {
     // Understanding of Times is free and strictly informative, so it is always
     // worth taking before committing. The track nearest to falling is the one
@@ -128,6 +137,37 @@ export function chooseBotAction(state: GameState): PlayerAction | null {
   }
 
   return null;
+}
+
+/** Snares a bot will carry before it stops making peace. */
+const BOT_SNARE_LIMIT = 2;
+
+/** `botRoll` salt for the stance card, so it never shares a flip with another choice. */
+const PEACE_SALT = 3;
+
+/**
+ * Whether a bot makes peace with its remnant this generation.
+ *
+ * It refuses outright when the bargain is plainly bad: under an Oppressor (the
+ * toll starts at once), with the Covenant one bad generation from an Oppressor,
+ * when it already holds as many Snares as it will carry, or too late in the game
+ * for the tribute to earn back the Glory it costs. Otherwise it is tempted, more
+ * often the more aggressive it is set to be.
+ *
+ * The roll comes from `botRoll`, so asking twice in one generation gives the
+ * same answer — a bot does not get to reconsider a card it has already put down,
+ * and `stepBot` can tell a stance that landed from one that keeps being asked.
+ */
+function wantsPeace(state: GameState, actor: PlayerState): boolean {
+  if (!canMakePeace(state, actor.id)) return false;
+  const tuning = state.tuningSnapshot;
+
+  if (state.oppression) return false;
+  if (state.covenant <= tuning.oppressionTriggerAt + 1) return false;
+  if (actor.snares >= BOT_SNARE_LIMIT) return false;
+  if (state.round > state.maxRounds - 2) return false;
+
+  return botRoll(state, actor.id, PEACE_SALT) < 0.1 + 0.25 * tuning.botAggression;
 }
 
 /**
@@ -549,6 +589,18 @@ function chooseAction(state: GameState, playerId: string): PlayerAction {
     const willing = Math.min(need, Math.max(0, p.resources.faith - keepBack));
     if (willing > 0) {
       return { type: 'standard', action: 'cryOut', cryFaith: willing };
+    }
+  }
+
+  // Drive out a Snare when it is about to cost something: an Oppressor is
+  // taking its toll, or the game is closing and the Glory is about to be docked.
+  const driveOutCost = state.tuningSnapshot.snareDriveOutWarriors;
+  if (p.snares > 0 && p.resources.warriors >= driveOutCost) {
+    const closing =
+      state.round >= state.maxRounds - 1 &&
+      state.tuningSnapshot.snareGloryPenalty > 0;
+    if (closing || state.oppression) {
+      return { type: 'standard', action: 'driveOutSnare' };
     }
   }
 
