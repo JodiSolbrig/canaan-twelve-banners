@@ -5,7 +5,9 @@ Judge cards,6,Poker 2.5×3.5,judge-cards.csv,"Held by a player for two generatio
 Tribe boards,13,Mat 6×9 or Jumbo card,tribe-boards.csv,"Needs printed tracks for Loyalty (0–5) and Glory (0–20), plus three leader slots."
 Leader cards,39,Mini 1.75×2.5,leader-cards.csv,Optional — the same text is on the tribe board. Nice if you want players to physically take an upgrade.
 Player aid cards,6,"Tarot 2.75×4.75, double sided",player-aid.csv,One per player.
-Reference cards,6,Poker 2.5×3.5,reference-cards.csv,"Two copies of each of three, so the table can share."
+Reference cards,8,Poker 2.5×3.5,reference-cards.csv,"Two copies of each of four, so the table can share."
+Stance cards,12,Mini 1.75×2.5,stance-cards.csv,Two per player — Drive Them Out and Make Peace. One is played face down each generation and both return to hand.
+Snare tokens,24,"5/8in punchout, red",—,Kept face up on the tribe board. Open information.
 Main board,1,Folding board 20×20,—,"Three track rows with threshold markings, the Covenant meter 0–10, a generation track 1–10, a Crisis/Oppressor slot and a Cry pool space."
 Influence tokens,156,3/4in double-sided disc,—,"Twelve per tribe, in the tribe colour. BANNER on one face, SUPPLY on the other — this is how the table sees what a token counts for without anyone declaring it."
 Faith cubes,60,"8mm wooden cube, white",—,Shared bank.

@@ -19,6 +19,7 @@ import {
 } from './helpers';
 import { LEADER_TRADES } from './leaderTrades';
 import { applyPlacement } from './placement';
+import { driveOutSnare } from './snare';
 import type { GameState, PlayerAction, TrackId, TribeId } from './types';
 
 export { LEADER_TRADES } from './leaderTrades';
@@ -430,6 +431,8 @@ export function applyStandardAction(
       );
       break;
     }
+    case 'driveOutSnare':
+      return driveOutSnare(s, playerId);
     case 'pass': {
       s = addLog(s, `${p.tribe} passes.`, 'info');
       break;

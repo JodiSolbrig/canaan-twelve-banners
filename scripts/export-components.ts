@@ -21,6 +21,8 @@ import { join } from 'node:path';
 import { DEFAULT_TUNING as T } from '../src/config/tuning.ts';
 import { CRISIS_CARDS, TRACK_LABELS, TRIBES } from '../src/data/gameData.ts';
 import { OPPRESSORS } from '../src/data/oppressors.ts';
+import { REMNANT_BY_TRIBE } from '../src/data/remnants.ts';
+import type { TribeId } from '../src/engine/types.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'print', 'component-studio');
@@ -331,10 +333,36 @@ writeCsv(
     unique_name: UNIQUE[t.id]!['Unique Action Name']!,
     unique_cost: UNIQUE[t.id]!.Cost!,
     unique_effect: UNIQUE[t.id]!.Effect!,
+    ...remnantColumns(t.id),
     ...upgradeColumns(upgradesOf(t.id)),
     art: needArt(`tribe-${slug(t.id)}`, 'Tribe board', TRIBE_ART[t.id]!, '--ar 3:2'),
   })),
 );
+
+/**
+ * The remnant box on a tribe board: who the tribe left in its land, and where
+ * the text says so. Printed on the board rather than as a separate card — it
+ * never changes hands and a player needs it in front of them every generation.
+ * Levi's box is filled in too, so the board explains why it has no choice to make.
+ */
+function remnantColumns(tribe: TribeId): Record<string, string> {
+  const remnant = REMNANT_BY_TRIBE[tribe];
+  if (!remnant) {
+    return {
+      remnant: 'None',
+      remnant_places: '',
+      remnant_account:
+        'Levi received no land, so it has no remnant to make peace with and never takes a Snare.',
+      remnant_reference: 'Joshua 13:14',
+    };
+  }
+  return {
+    remnant: remnant.name,
+    remnant_places: remnant.places.join(', '),
+    remnant_account: remnant.account,
+    remnant_reference: remnant.reference,
+  };
+}
 
 /** The three full-length upgrade lines for a tribe, in order. */
 function upgradesOf(tribe: string): string[] {
@@ -415,6 +443,35 @@ writeCsv(
   ),
 );
 
+/* --- Stance cards (2 per player) ----------------------------------------- */
+
+/**
+ * The two cards a player chooses between each generation. One goes face down
+ * with their Influence; both come back to hand at clean-up. Identical for every
+ * tribe — the remnant itself is on the tribe board.
+ */
+writeCsv('stance-cards.csv', [
+  {
+    name: 'Stance — Drive Them Out',
+    quantity: 6,
+    title: 'Drive Them Out',
+    effect: 'Nothing happens. You take no tribute and no Snare.',
+    note: 'This does not remove a Snare you already hold — that takes the Drive Out a Snare action.',
+    reference: 'Judges 2:2',
+  },
+  {
+    name: 'Stance — Make Peace',
+    quantity: 6,
+    title: 'Make Peace',
+    effect: `Take ${T.snareTributeGoods} Goods and 1 Snare.`,
+    note:
+      (T.bochimThreshold > 0
+        ? `If ${T.bochimThreshold} or more tribes play this in the same generation, the Covenant drops 1. `
+        : '') + 'Levi may not play this card.',
+    reference: 'Judges 1:27–33',
+  },
+]);
+
 /* --- Player aid (double sided) ------------------------------------------ */
 
 const ACTIONS = [
@@ -425,6 +482,7 @@ const ACTIONS = [
   ['Convert / Bargain', '2 Goods → 1 Faith or 1 Warrior. 2 Warriors → 1 Goods. 2 Faith → 1 Goods or 1 Warrior.'],
   ['Rest & Recover', 'Do nothing else → 1 Loyalty, and look at the top Crisis card (return it to the top or the bottom).'],
   ['Cry Out', 'Only under an Oppressor. Pay any Faith into the shared Cry.'],
+  ['Drive Out a Snare', `Only while you hold one. Spend ${T.snareDriveOutWarriors} Warriors → remove 1 Snare.`],
   ['Your Unique Action', 'Printed on your tribe board. Replaces the standard action for the generation.'],
 ];
 
@@ -438,9 +496,9 @@ writeCsv(
       heading: 'One generation',
       body: [
         '1. Reveal the Crisis (or endure the Oppressor).',
-        '2. Placement — all players place Influence face down.',
+        '2. Placement — all players place Influence and one stance card, face down.',
         '3. Action — one standard action or your Unique Action.',
-        '4. Reveal all Influence.',
+        '4. Reveal all Influence and every stance card.',
         '5. Before scoring — spend anything that reads the full board.',
         '6. Score each track, then move the Covenant.',
       ].join('\n'),
@@ -500,6 +558,23 @@ writeCsv('reference-cards.csv', [
     art: needArt('reference-cycle', 'Reference card', 'a wheel rut worn deep into a stone road'),
   },
   {
+    name: 'The Snare',
+    quantity: 2,
+    heading: 'The Snare',
+    body: [
+      'Each generation, play one stance card face down with your Influence. Levi has no remnant and always drives out.',
+      `Make Peace — take ${T.snareTributeGoods} Goods and 1 Snare.`,
+      ...(T.bochimThreshold > 0
+        ? [`Bochim — if ${T.bochimThreshold} or more tribes made peace this generation, the Covenant drops 1.`]
+        : []),
+      `The toll — at the start of every generation under an Oppressor, pay ${T.snareOppressionToll} Goods per Snare. Warriors if you have no Goods. Never Faith.`,
+      `Drive Out a Snare (action) — ${T.snareDriveOutWarriors} Warriors → remove 1 Snare.`,
+      `Game end — each Snare still held costs ${T.snareGloryPenalty} Glory.`,
+    ].join('\n'),
+    footer: 'Snares are open information. Only the card is hidden, and only until the Reveal.',
+    art: needArt('reference-snare', 'Reference card', 'a fowler’s snare of cord set in dry grass beside a boundary stone'),
+  },
+  {
     name: 'Scoring',
     quantity: 2,
     heading: 'Final scoring',
@@ -507,6 +582,7 @@ writeCsv('reference-cards.csv', [
       'Glory earned across the game.',
       '+1 Glory per 2 Loyalty remaining.',
       '+1 Glory per 3 resources remaining, of any kind.',
+      `−${T.snareGloryPenalty} Glory per Snare still held.`,
       'Ties: most Championships, then highest Loyalty.',
     ].join('\n'),
     footer: 'Most Glory wins.',
@@ -528,7 +604,9 @@ writeCsv('bill-of-materials.csv', [
   bom('Tribe boards', 13, 'Mat 6×9 or Jumbo card', 'tribe-boards.csv', 'Needs printed tracks for Loyalty (0–5) and Glory (0–20), plus three leader slots.'),
   bom('Leader cards', 39, 'Mini 1.75×2.5', 'leader-cards.csv', 'Optional — the same text is on the tribe board. Nice if you want players to physically take an upgrade.'),
   bom('Player aid cards', 6, 'Tarot 2.75×4.75, double sided', 'player-aid.csv', 'One per player.'),
-  bom('Reference cards', 6, 'Poker 2.5×3.5', 'reference-cards.csv', 'Two copies of each of three, so the table can share.'),
+  bom('Reference cards', 8, 'Poker 2.5×3.5', 'reference-cards.csv', 'Two copies of each of four, so the table can share.'),
+  bom('Stance cards', 12, 'Mini 1.75×2.5', 'stance-cards.csv', 'Two per player — Drive Them Out and Make Peace. One is played face down each generation and both return to hand.'),
+  bom('Snare tokens', 24, '5/8in punchout, red', '—', 'Kept face up on the tribe board. Open information.'),
   bom('Main board', 1, 'Folding board 20×20', '—', 'Three track rows with threshold markings, the Covenant meter 0–10, a generation track 1–10, a Crisis/Oppressor slot and a Cry pool space.'),
   bom('Influence tokens', 156, '3/4in double-sided disc', '—', 'Twelve per tribe, in the tribe colour. BANNER on one face, SUPPLY on the other — this is how the table sees what a token counts for without anyone declaring it.'),
   bom('Faith cubes', 60, '8mm wooden cube, white', '—', 'Shared bank.'),

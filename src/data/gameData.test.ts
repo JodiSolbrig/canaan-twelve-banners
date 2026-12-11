@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CRISIS_CARDS, TRIBES, TRIBE_BY_ID } from './gameData';
+import { REMNANT_BY_TRIBE, REMNANTS } from './remnants';
 import type { TribeId } from '../engine/types';
 
 const CSV_DIR = join(process.cwd(), 'csv');
@@ -155,6 +156,40 @@ describe('leader_progressions.csv', () => {
       const def = TRIBE_BY_ID[row.Tribe as TribeId];
       expect(def.upgrades).toHaveLength(3);
       expect(def.upgrades.every((u) => u.length > 0)).toBe(true);
+    }
+  });
+});
+
+describe('remnants.csv', () => {
+  const rows = readCsv('remnants.csv');
+
+  it('gives every tribe a remnant except landless Levi', () => {
+    const landed = TRIBES.map((t) => t.id).filter((id) => id !== 'Levi').sort();
+    expect(rows.map((r) => r.Tribe).sort()).toEqual(landed);
+    expect(REMNANTS.map((r) => r.tribe).sort()).toEqual(landed);
+    expect(REMNANT_BY_TRIBE.Levi).toBeUndefined();
+  });
+
+  it.each(readCsv('remnants.csv'))('matches the remnant for $Tribe', (row) => {
+    const remnant = REMNANT_BY_TRIBE[row.Tribe as TribeId];
+    expect(remnant).toBeDefined();
+    expect(remnant!.name).toBe(row.Remnant);
+    expect(remnant!.places.join('; ')).toBe(row.Places);
+    expect(remnant!.account).toBe(row.Account);
+    expect(remnant!.reference).toBe(row.Reference);
+    expect(remnant!.basis).toBe(row.Basis);
+  });
+
+  it('cites a source for every remnant', () => {
+    for (const remnant of REMNANTS) {
+      expect(remnant.reference).toMatch(/\d+:\d+/);
+      expect(remnant.places.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('rests the Judges 1 remnants on Judges 1', () => {
+    for (const remnant of REMNANTS.filter((r) => r.basis === 'judges1')) {
+      expect(remnant.reference).toMatch(/^Judges 1:/);
     }
   });
 });

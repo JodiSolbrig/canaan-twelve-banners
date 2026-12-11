@@ -34,6 +34,7 @@ import {
   revealTokens,
 } from './resolve';
 import { addLog, currentActor, openingPhase, planTotal } from './helpers';
+import { declareStance } from './snare';
 import type { GameState, PlayerAction, PlayerState } from './types';
 
 /**
@@ -179,6 +180,12 @@ export function dispatch(state: GameState, action: PlayerAction): GameState {
     const actor = judgeActor(state);
     if (!actor) return state;
     return applyJudgePower(state, actor.id, action).state;
+  }
+
+  if (action.type === 'declareStance') {
+    const actor = currentActor(state);
+    if (!actor) return state;
+    return declareStance(state, actor.id, action.stance).state;
   }
 
   if (action.type === 'northernAlliance') {

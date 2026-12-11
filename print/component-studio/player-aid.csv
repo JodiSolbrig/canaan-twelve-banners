@@ -1,8 +1,8 @@
 name,quantity,side,heading,body,footer
 Player Aid — front,6,Front — the generation,One generation,"1. Reveal the Crisis (or endure the Oppressor).
-2. Placement — all players place Influence face down.
+2. Placement — all players place Influence and one stance card, face down.
 3. Action — one standard action or your Unique Action.
-4. Reveal all Influence.
+4. Reveal all Influence and every stance card.
 5. Before scoring — spend anything that reads the full board.
 6. Score each track, then move the Covenant.","Threshold: 1 Influence per player +1 on every track.
 Banner = the track’s affinity resource. Counts for the threshold AND for Champion, and loses 1 Loyalty if the track fails.
@@ -15,6 +15,7 @@ Pray / Seek the Lord — Rest → 2 Faith. Or spend 1 Goods → 1 Faith + 1 Loya
 Convert / Bargain — 2 Goods → 1 Faith or 1 Warrior. 2 Warriors → 1 Goods. 2 Faith → 1 Goods or 1 Warrior.
 Rest & Recover — Do nothing else → 1 Loyalty, and look at the top Crisis card (return it to the top or the bottom).
 Cry Out — Only under an Oppressor. Pay any Faith into the shared Cry.
+Drive Out a Snare — Only while you hold one. Spend 2 Warriors → remove 1 Snare.
 Your Unique Action — Printed on your tribe board. Replaces the standard action for the generation.","Champion of a track: +1 Glory and +1 of that track’s resource.
 Covenant: −1 for every track that gave way; +1 only if all three held.
 Leaders unlock at 3, 6, 9 Glory.

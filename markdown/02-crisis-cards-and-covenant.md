@@ -1,4 +1,4 @@
-# Crisis Modifier Cards & Covenant Meter
+# Crisis Modifier Cards, the Covenant Meter & the Snare
 
 ## Covenant Meter
 
@@ -29,6 +29,8 @@ the meter falls.
 - Three Level III abilities can make one track you held **count twice**, covering
   a single failure — see *Turning away wrath* below.
 - **Deliverance** restores it to 8 (see *The Cycle of the Judges* below).
+- **Bochim** drops it 1 when two or more tribes make peace with their remnant in
+  the same generation (see *The Snare* below).
 
 ### Turning away wrath
 
@@ -169,6 +171,111 @@ toward the game's normal round total.
 
 Then the cycle may begin again — and the Oppressors do not repeat until all six
 have been endured.
+
+---
+
+## The Snare
+
+> *"…and their gods shall be a snare to you."* — Judges 2:3
+
+Judges does not open with an enemy. It opens with a list of what each tribe left
+unfinished (1:19–36) and the rebuke that followed at Bochim (2:1–5). The Crisis
+deck and the Oppressors are things that happen *to* Israel; the Snare is the
+thing each tribe chooses for itself, one generation at a time.
+
+### 1. The remnant
+
+Every tribe except Levi has a **remnant**: the people it did not drive out,
+printed on its tribe board. Levi received no land (Joshua 13:14) and so has no
+remnant, never makes this choice, and never holds a Snare.
+
+| Tribe | Remnant | Reference | Basis |
+|-------|---------|-----------|-------|
+| Judah | The Canaanites of the plain | Judges 1:19 | Judges 1 |
+| Benjamin | The Jebusites of Jerusalem | Judges 1:21 | Judges 1 |
+| Manasseh | Beth-shean, Taanach, Dor, Ibleam, Megiddo | Judges 1:27–28 | Judges 1 |
+| Ephraim | The Canaanites of Gezer | Judges 1:29 | Judges 1 |
+| Zebulun | Kitron and Nahalol | Judges 1:30 | Judges 1 |
+| Asher | Acco, Sidon, Ahlab, Achzib, Helbah, Aphik, Rehob | Judges 1:31–32 | Judges 1 |
+| Naphtali | Beth-shemesh and Beth-anath | Judges 1:33 | Judges 1 |
+| Dan | The Amorites of Mount Heres, Aijalon and Shaalbim | Judges 1:34–35 | Judges 1 |
+| Issachar | En-dor and the Valley of Jezreel | Joshua 17:11–12, 16 | Allotment |
+| Simeon | The Philistines at Ziklag | Joshua 19:5; 1 Samuel 27:6 | Allotment |
+| Reuben | Moab on the tableland — Medeba, Baal-meon, Kiriathaim | Joshua 13:15–19; Mesha Stele | Allotment |
+| Gad | The Ammonites of Rabbah | Joshua 13:25; 2 Samuel 12:26–29 | Allotment |
+
+**On the "Basis" column.** For eight tribes, Judges 1 says outright that they
+did not drive these people out. Judges 1 is silent about the other four, so
+their remnant is a place Joshua allots to the tribe that another text shows in
+foreign hands. Issachar and Simeon are well supported: En-dor lay inside
+Issachar and Manasseh could not take it, and Ziklag was still a Philistine town
+in David's day. **Reuben and Gad are the weakest of the twelve** — no text
+records either tribe sparing a city — so theirs are the neighbours whose claim
+on the allotment is best attested, and Reuben's rests partly on a
+ninth-century inscription, well after the judges. Full text in
+`csv/remnants.csv`.
+
+### 2. The stance
+
+Each generation, along with your Influence, play one **stance card** face down:
+
+- **Drive Them Out** — nothing happens.
+- **Make Peace** — take tribute and a Snare (below).
+
+Stance cards turn over at the **Reveal**, with the Influence. That is the only
+moment anything about the Snare is hidden: you choose without knowing what your
+neighbours chose. Once revealed, Snares sit face up on your tribe board and are
+open information, like every other resource. The compromise in Judges 1 was
+public, and so was the rebuke.
+
+Both cards return to your hand at clean-up. Making peace is a choice you have to
+keep making.
+
+### 3. Making peace
+
+A tribe that made peace takes **3 Goods** and **1 Snare**.
+
+The tribute is Goods because the text's word for the arrangement is forced labor
+(Judges 1:28, 30, 33, 35). It is a gain of Goods like any other, so Zebulun's
+Profitable Venture ("from any source") doubles it if armed; Asher's Rich Harvest,
+which names only actions and Champion rewards, does not.
+
+### 4. What a Snare costs
+
+| | When | Cost |
+|---|------|------|
+| **Bochim** | The generation it is taken | If **2 or more** tribes made peace this generation, the Covenant drops **1** — for everyone |
+| **The toll** | Start of every generation under an Oppressor | **1 Goods per Snare**. Warriors if you have no Goods. Never Faith |
+| **The reckoning** | End of the game | **1 Glory per Snare** still held |
+
+**Bochim** is applied after the tracks have moved the Covenant, as its own drop.
+It can be the drop that sells Israel into the hand of an Oppressor. Levi's
+Intercede (protect) stops it like any other drop.
+
+**The toll** is taken after income. A tribe that cannot pay in full pays what it
+has. It never takes Faith: an oppressor plunders harvests and disarms men
+(Judges 6:3–6; 1 Samuel 13:19–22), and a snared tribe that could not cry out
+would have no way to end the toll.
+
+### 5. Driving them out
+
+A Snare is not permanent. The **Drive Out a Snare** action spends **2 Warriors**
+to remove one (see `03-standard-actions-and-player-aid.md`).
+
+This is not the Drive Them Out stance card. The card declines this generation's
+tribute and costs nothing; the action finishes late what the card would have
+finished on time, and costs Warriors and a turn.
+
+### Design notes
+
+- One tribe compromising is its own affair; several at once is the nation's.
+  That is what makes the face-down card worth playing face down — a lone
+  peacemaker gets paid for free, and two pay for it with the Covenant.
+- The tribute is 3 because a Snare costs a Glory at the end unless it is driven
+  out, and a Glory is worth about three resources at this table. At 2 the
+  bargain is plainly bad and nobody takes it.
+- All five numbers are tuning dials (`snare*`, `bochimThreshold` in
+  `src/config/tuning.ts`), and `snareEnabled` removes the rule entirely.
 
 ---
 

@@ -5,13 +5,14 @@
  * harness each carried their own copy, both testing "did the acting seat
  * advance?" to decide whether the bot was stuck — which was true right up until
  * abilities arrived that are *free of the turn*. A leader trade, arming a
- * doubler, studying a track and an on-your-turn Judge power all deliberately
- * leave the same seat acting. The old guard read those as a stall, threw the
+ * doubler, studying a track, a stance toward the remnant and an on-your-turn
+ * Judge power all deliberately leave the same seat acting. The old guard read those as a stall, threw the
  * move away, and spent the seat's real action on a pass. Issachar never placed
  * a token again once it could study.
  *
- * Every free action flips a once-per-round or once-per-game flag, so the
- * sequence always terminates on its own.
+ * Every free action flips a once-per-round or once-per-game flag — or, for a
+ * stance, lands on the value the bot was asking for — so the sequence always
+ * terminates on its own.
  */
 import { currentActor, dispatch } from '../engine';
 import type { GameState, PlayerAction } from '../engine/types';
@@ -24,6 +25,7 @@ export function isFreeOfTheTurn(action: PlayerAction): boolean {
     action.type === 'armGoodsDoubler' ||
     action.type === 'studyTrack' ||
     action.type === 'spendResilience' ||
+    action.type === 'declareStance' ||
     action.type === 'judgePower'
   );
 }
@@ -53,6 +55,7 @@ function madeProgress(
     a.peekedTrack !== b.peekedTrack ||
     a.judgePower !== b.judgePower ||
     a.judgeArmed !== b.judgeArmed ||
+    a.stance !== b.stance ||
     Object.keys(a.oncePerRoundUsed).length !==
       Object.keys(b.oncePerRoundUsed).length ||
     Object.keys(a.oncePerGameUsed).length !==

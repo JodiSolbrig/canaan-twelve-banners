@@ -6,12 +6,14 @@
 - 2–11 players: Each player chooses (or is randomly dealt) **one** Tribe Board.
 - Epic 12 Mode: All 12 tribes are in play. Use the special 12-player seating and shared-meter rules if desired.
 - Place each Tribe Board in front of its player. Give each player the matching set of Influence tokens (recommend 8–10 tokens per player in distinct colors).
+- Give each player the two **stance cards**, Drive Them Out and Make Peace. (A Levi player takes them too but may only ever play Drive Them Out — Levi has no remnant.)
 
 ### 2. Shared Components
 - Place the three Track boards in the center: **Military**, **Moral**, **Provision**.
 - Place the **Covenant Meter** token on space **8**.
 - Shuffle the 14 Crisis Modifier cards into a face-down deck. Place it near the tracks.
 - Create a general supply of resource tokens: Faith, Warriors, Goods, Loyalty, Glory.
+- Place the **Snare tokens** beside the supply. No one starts with any.
 
 ### 3. Starting Resources (per tribe)
 
@@ -114,6 +116,11 @@ Keyed to the same four zones as the meter itself (`02-crisis-cards-and-covenant.
 - Covenant Meter 4–7 (**Warning**): no change.
 - Covenant Meter 1–3 (**Judgment**): every player loses 1 Glory (minimum 0).
 - Covenant Meter 0 (**Broken**): the game already ended under Broken Covenant rules. The 2 Loyalty each player lost at that moment **is** the penalty — apply **no** further Glory adjustment and score as normal.
+
+### Snares
+After the Covenant bonus or penalty above, each **Snare** a tribe still holds
+costs it **1 Glory** (never below 0). Only then are the tribes ranked. Snares are
+settled last so a strong Covenant cannot be used to hide them.
 
 ### Champion Tracking
 Keep a simple tally (pencil & paper or extra tokens) of how many times each player became Champion. This is only needed for the rare fourth-level tie-breaker and for unlocking Leader upgrades during the game.

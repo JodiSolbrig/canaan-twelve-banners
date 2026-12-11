@@ -131,6 +131,61 @@ export function TuningDrawer({ open, tuning, onClose, onApply }: Props) {
           />
         </label>
         <label>
+          The Snare (making peace with the remnant)
+          <select
+            value={draft.snareEnabled ? 'yes' : 'no'}
+            onChange={(e) => set('snareEnabled', e.target.value === 'yes')}
+          >
+            <option value="yes">On</option>
+            <option value="no">Off</option>
+          </select>
+        </label>
+        <label>
+          Snare: tribute for making peace (Goods)
+          <input
+            type="number"
+            min={0}
+            value={draft.snareTributeGoods}
+            onChange={(e) => set('snareTributeGoods', Number(e.target.value))}
+          />
+        </label>
+        <label>
+          Snare: tribes making peace to trigger Bochim (0 = never)
+          <input
+            type="number"
+            min={0}
+            value={draft.bochimThreshold}
+            onChange={(e) => set('bochimThreshold', Number(e.target.value))}
+          />
+        </label>
+        <label>
+          Snare: toll per Snare under an Oppressor (Goods)
+          <input
+            type="number"
+            min={0}
+            value={draft.snareOppressionToll}
+            onChange={(e) => set('snareOppressionToll', Number(e.target.value))}
+          />
+        </label>
+        <label>
+          Snare: Warriors to drive one out
+          <input
+            type="number"
+            min={0}
+            value={draft.snareDriveOutWarriors}
+            onChange={(e) => set('snareDriveOutWarriors', Number(e.target.value))}
+          />
+        </label>
+        <label>
+          Snare: Glory lost per Snare at game end
+          <input
+            type="number"
+            min={0}
+            value={draft.snareGloryPenalty}
+            onChange={(e) => set('snareGloryPenalty', Number(e.target.value))}
+          />
+        </label>
+        <label>
           Leader unlock Glory (comma: 3,6,9)
           <input
             type="text"

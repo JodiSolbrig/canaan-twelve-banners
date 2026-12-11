@@ -13,6 +13,7 @@ Pure TypeScript game logic. React holds one `GameState` and calls `dispatch` / r
 | `actions.ts` | Standard + unique actions, and the leader trades (`LEADER_TRADES`) |
 | `resolve.ts` | Reveal, pre-resolve choices, track success/fail, Champions, the cycle, end game |
 | `judges.ts` | The six Judge one-shots and Jephthah's end-game reckoning |
+| `snare.ts` | The Snare: stances toward the remnant, tribute, Bochim, the oppression toll, driving a Snare out, the end-game reckoning |
 | `helpers.ts` | Shared mutators, thresholds, Glory/Goods grants, unlocks, standings |
 | `types.ts` | State and action types |
 | `testSupport.ts` | Test-only fixtures (`scenario`, `withTokens`, …) |
@@ -46,7 +47,8 @@ with a cost, a target, or a "once per game" applies only when asked.
 
 Several spends are **free of the turn** and so do not advance the actor: a Judge
 one-shot whose window is `action`, a leader trade, arming a Goods doubler,
-Issachar's study and Manasseh's Resilience during placement. They dispatch, take effect, and leave the
+Issachar's study and Manasseh's Resilience during placement, and a stance toward
+the remnant. They dispatch, take effect, and leave the
 player their full placement or action.
 
 Anything driving bots must therefore use `src/ai/botStep.ts` rather than calling
@@ -60,6 +62,21 @@ pass. Issachar never placed a token again once it could study.
 for those that modify scoring — and declaring one clears `judgePower`, so it can
 never be spent twice.
 
+## The stance toward the remnant
+
+`declareStance` is **free of the turn**, like a leader trade or an on-your-turn
+Judge power: it is made during the opening phase, leaves the same seat acting,
+and may be changed until the turn ends. It is listed in `isFreeOfTheTurn`
+(`src/ai/botStep.ts`), and `madeProgress` there counts a changed stance, so a
+bot that puts its card down still gets its placement.
+
+A stance is face down until the Reveal, so `declareStance` writes nothing to the
+log, and the UI must check `stancesRevealed` before showing anyone's stance but
+the viewer's own.
+
+Tribute is paid through `grantGoods` with the source `tribute`, like every other
+gain of Goods.
+
 With `tuning.freePlacementPhase` off, `placement` is skipped entirely and
 `placeInfluence` becomes one of the action-phase choices — the printed rules.
 
@@ -71,6 +88,10 @@ With `tuning.freePlacementPhase` off, `placement` is skipped entirely and
 4. **Never mutate** a token, player, or state object in place — every mutator returns a fresh object. React holds prior states, and tests assert this.
 5. **Zone-dependent effects** must read `TrackResolution.zone` after Reveal, not the live board. Reading face-down tokens leaks hidden information and makes outcomes depend on seat order.
 6. Prefer importing from `src/engine` (barrel) in UI/AI code.
+7. **A new rule gets its own module** and is called from the phase modules at
+   named points, rather than being written into them. `snare.ts` is the model:
+   `resolve.ts` calls `revealStances`, `settleStances` and `reckonSnares`,
+   `round.ts` calls `collectOppressionToll`, and neither knows what a Snare is.
 
 ## Known stubs
 
@@ -109,7 +130,8 @@ doubled.
 | `goodsDoubler.test.ts` | Asher III / Zebulun III, per source, and that the two cards' different scopes are honoured |
 | `issachar.test.ts` | Understanding of Times reads face-down Influence; Wise Counsel's fences |
 | `newLeaderPowers.test.ts` | Claim the Field, Spend Your Resilience, and the Tithe |
-| `../ai/bots.test.ts` | bot placement, Banner *and* Supply both played, and that a free action never costs the turn |
+| `../ai/bots.test.ts` | bot placement, Banner *and* Supply both played, that a free action never costs the turn, and a bot's Snare choices |
 | `resolve.test.ts` | Champions and tie-breaks, failures, Covenant zone effects, Crisis 13/14, deferred uniques, Broken clock, `endGame` |
 | `game.test.ts` | full bot-vs-bot games across seeds and player counts, asserting invariants |
+| `snare.test.ts` | stances and when they may be declared, the reveal, tribute, Bochim, the toll, driving a Snare out, the reckoning |
 | `../data/gameData.test.ts` | shipped data still matches the CSV design package |

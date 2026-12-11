@@ -54,6 +54,15 @@ type Stats = {
   judgeships: number;
   seats: number;
   gameRounds: number[];
+  /** Times a tribe made peace with its remnant. */
+  peaceMade: number;
+  /** Generations in which enough tribes made peace to trigger Bochim. */
+  bochims: number;
+  /** Snares still held when the game ended. */
+  snaresAtEnd: number;
+  /** Seats that ended the game holding at least one Snare, and how many won. */
+  snaredSeats: number;
+  snaredWins: number;
 };
 
 function blank(): Stats {
@@ -78,6 +87,11 @@ function blank(): Stats {
     judgeships: 0,
     seats: 0,
     gameRounds: [],
+    peaceMade: 0,
+    bochims: 0,
+    snaresAtEnd: 0,
+    snaredSeats: 0,
+    snaredWins: 0,
   };
 }
 
@@ -97,8 +111,11 @@ function playGame(seed: number, players: number, stats: Stats): void {
     | undefined;
   const thr = process.env.BALANCE_THRESHOLD;
   const fail = process.env.BALANCE_FAILWEIGHT;
+  // BALANCE_SNARE=0 plays without the Snare, for a before/after comparison.
+  const snare = process.env.BALANCE_SNARE;
+  const tribute = process.env.BALANCE_TRIBUTE;
   const tuning =
-    cry || gens || freePlace || covMode || thr || fail
+    cry || gens || freePlace || covMode || thr || fail || snare || tribute
       ? {
           ...structuredClone(DEFAULT_TUNING),
           ...(cry ? { cryThresholdPerPlayer: Number(cry) } : {}),
@@ -107,6 +124,8 @@ function playGame(seed: number, players: number, stats: Stats): void {
           ...(covMode ? { covenantDropMode: covMode } : {}),
           ...(thr ? { thresholdBonus: Number(thr) } : {}),
           ...(fail ? { covenantPerTrackFailed: Number(fail) } : {}),
+          ...(snare ? { snareEnabled: snare !== '0' } : {}),
+          ...(tribute ? { snareTributeGoods: Number(tribute) } : {}),
         }
       : undefined;
   let s: GameState = createGame({
@@ -148,6 +167,12 @@ function playGame(seed: number, players: number, stats: Stats): void {
       }
       prevOppressor = now?.oppressorId ?? null;
       prevSeverity = now ? now.roundsEndured + 1 : 0;
+
+      // Stances are still on the players until the next round resets them.
+      const peace = s.players.filter((p) => p.stance === 'makePeace').length;
+      stats.peaceMade += peace;
+      const bochimAt = s.tuningSnapshot.bochimThreshold;
+      if (bochimAt > 0 && peace >= bochimAt) stats.bochims += 1;
 
       // Sample the revealed board before the next round clears it.
       for (const tok of s.tokens) {
@@ -194,6 +219,11 @@ function playGame(seed: number, players: number, stats: Stats): void {
     if (s.winners?.includes(p.id)) row.wins += 1;
     stats.seats += 1;
     stats.judgeships += p.judgeships;
+    stats.snaresAtEnd += p.snares;
+    if (p.snares > 0) {
+      stats.snaredSeats += 1;
+      if (s.winners?.includes(p.id)) stats.snaredWins += 1;
+    }
     // Count every level a seat reached, so I/II/III read as "got at least this far".
     for (let lvl = 0; lvl <= p.leaderLevel; lvl++) stats.leaderReach[lvl] += 1;
   }
@@ -240,6 +270,14 @@ it(`balance sample over ${GAMES} games`, () => {
       `  avg severity when broken ${avgSev.toFixed(2)}   avg Faith paid ${(stats.cryPaid / stats.deliverances).toFixed(2)}`,
     );
   }
+  out.push('');
+  out.push('the snare:');
+  out.push(
+    `  peace made ${(stats.peaceMade / stats.games).toFixed(2)}/game   Bochim ${(stats.bochims / stats.games).toFixed(2)}/game   Snares held at end ${(stats.snaresAtEnd / stats.games).toFixed(2)}/game`,
+  );
+  out.push(
+    `  seats ending snared ${pct(stats.snaredSeats, stats.seats)}   of those, won ${pct(stats.snaredWins, stats.snaredSeats)}   (all seats won ${pct(stats.games, stats.seats)})`,
+  );
   out.push('');
   out.push('leader progression (share of seats reaching each level):');
   out.push(

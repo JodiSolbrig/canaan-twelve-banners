@@ -1,16 +1,19 @@
-import { DEFAULT_TUNING } from '../config/tuning';
+import { DEFAULT_TUNING, type TuningConfig } from '../config/tuning';
 import { leaderEarnSummary } from './leaderHelp';
 
 type Props = {
   open: boolean;
   onClose: () => void;
   thresholds?: [number, number, number];
+  /** The tuning in play, so the aid quotes the numbers this game is using. */
+  tuning?: TuningConfig;
 };
 
 export function PlayerAidModal({
   open,
   onClose,
   thresholds = DEFAULT_TUNING.leaderUnlockGlory,
+  tuning = DEFAULT_TUNING,
 }: Props) {
   if (!open) return null;
   return (
@@ -96,12 +99,49 @@ export function PlayerAidModal({
           </li>
         </ul>
 
+        {tuning.snareEnabled && (
+          <>
+            <h3 style={{ color: 'var(--bronze)', marginTop: '0.75rem' }}>The Snare</h3>
+            <ul>
+              <li>
+                Every tribe but Levi left a <strong>remnant</strong> in its land
+                (Judges 1). Each generation, play a stance face down with your
+                Influence: <strong>Drive Them Out</strong> or{' '}
+                <strong>Make Peace</strong>. Stances turn over at the Reveal.
+              </li>
+              <li>
+                <strong>Make Peace</strong> — take{' '}
+                <strong>{tuning.snareTributeGoods} Goods</strong> and{' '}
+                <strong>1 Snare</strong>. Snares are open information.
+              </li>
+              {tuning.bochimThreshold > 0 && (
+                <li>
+                  <strong>Bochim</strong> — if {tuning.bochimThreshold} or more tribes
+                  make peace in the same generation, the Covenant drops 1.
+                </li>
+              )}
+              <li>
+                Under an <strong>Oppressor</strong>, each Snare costs{' '}
+                {tuning.snareOppressionToll} Goods at the start of every generation
+                (Warriors if you have no Goods; never Faith).
+              </li>
+              <li>
+                At game end, each Snare still held costs{' '}
+                <strong>{tuning.snareGloryPenalty} Glory</strong>.
+              </li>
+            </ul>
+          </>
+        )}
+
         <h3 style={{ color: 'var(--bronze)', marginTop: '0.75rem' }}>
           Generation sequence
         </h3>
         <ul>
           <li>Income (generations 2+), then the Crisis — or the standing Oppressor</li>
-          <li>Place Influence (face-down) + take 1 Standard, Unique or Judge action</li>
+          <li>
+            Place Influence (face-down){tuning.snareEnabled ? ' with your stance card' : ''}{' '}
+            + take 1 Standard, Unique or Judge action
+          </li>
           <li>
             <strong>Reveal</strong> — then, before anything is scored, spend any
             after-the-reveal abilities
@@ -131,10 +171,23 @@ export function PlayerAidModal({
             <strong>Rest & Recover</strong> — +1 Loyalty (capped at starting) and peek at the
             top Crisis card
           </li>
+          <li>
+            <strong>Cry Out</strong> <em>(under an Oppressor)</em> — pay Faith into the
+            shared Cry
+          </li>
+          {tuning.snareEnabled && (
+            <li>
+              <strong>Drive Out a Snare</strong> <em>(holding one)</em> —{' '}
+              {tuning.snareDriveOutWarriors} Warriors → remove 1 Snare
+            </li>
+          )}
         </ul>
         <h3 style={{ color: 'var(--bronze)' }}>Winning</h3>
         <ul>
-          <li>Highest Glory at game end</li>
+          <li>
+            Highest Glory at game end
+            {tuning.snareEnabled ? ', after Snares are paid for' : ''}
+          </li>
           <li>Tie-break: Loyalty → remaining resources → Championships</li>
         </ul>
         <p style={{ color: 'var(--ink-dim)', fontSize: '0.85rem' }}>

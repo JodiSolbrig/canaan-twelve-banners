@@ -16,6 +16,7 @@ import { HELP, RESOURCE_HELP } from './helpText';
 import { LeaderProgress } from './LeaderProgress';
 import { PlacementGrid } from './PlacementGrid';
 import { PLAN_TRACKS, planIsAffordable, planTokens, tokensOn } from './placementPlan';
+import { RemnantPanel } from './RemnantPanel';
 import { Tip } from './Tip';
 
 const TRACKS: TrackId[] = ['military', 'moral', 'provision'];
@@ -78,6 +79,7 @@ export function HumanControls({ state, onAction, flashLeaderLevel = null }: Prop
     isOurTurn &&
     state.phase === 'placement' &&
     canSpendResilience(state, human.id);
+  const driveOutCost = state.tuningSnapshot.snareDriveOutWarriors;
 
   useEffect(() => {
     if (state.phase !== 'action') setPlacingMore(false);
@@ -249,6 +251,7 @@ export function HumanControls({ state, onAction, flashLeaderLevel = null }: Prop
             : ` — ${human.peekedTrack.threshold - human.peekedTrack.total} short.`}
         </div>
       )}
+      <RemnantPanel state={state} onAction={onAction} />
 
       {isOurTurn && state.phase === 'placement' && (
         <div className="placement-controls">
@@ -553,6 +556,22 @@ export function HumanControls({ state, onAction, flashLeaderLevel = null }: Prop
                   </option>
                 ))}
               </select>
+            )}
+            {human.snares > 0 && (
+              <Tip
+                text={`${HELP.driveOutSnare} Costs ${driveOutCost} Warriors.`}
+                wide
+                className="tip-below"
+              >
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={human.resources.warriors < driveOutCost}
+                  onClick={() => onAction({ type: 'standard', action: 'driveOutSnare' })}
+                >
+                  Drive Out a Snare ({driveOutCost} Warriors)
+                </button>
+              </Tip>
             )}
             <Tip text={HELP.pass} className="tip-below">
               <button

@@ -126,6 +126,37 @@ export type TuningConfig = {
   /** Deliverance is followed by a round with no Crisis ("the land had rest"). */
   restAfterDeliverance: boolean;
   /**
+   * The Snare (Judges 1:27–2:3): each generation a tribe may make peace with the
+   * peoples left in its land, for tribute now and a Snare that costs it later.
+   * Off removes the choice entirely. Rules in `src/engine/snare.ts`.
+   */
+  snareEnabled: boolean;
+  /**
+   * Goods paid to a tribe that makes peace. Goods because the text's word for
+   * the arrangement is forced labor (Judges 1:28, 30, 33, 35).
+   *
+   * Three, not two: a Snare costs a Glory at the end unless it is driven out,
+   * and a Glory is worth roughly three resources at this table. At two the
+   * bargain is plainly bad and no one takes it, which removes the decision.
+   */
+  snareTributeGoods: number;
+  /**
+   * Tribes making peace in the same generation for the Covenant to drop 1 — the
+   * rebuke at Bochim (Judges 2:1–5). One tribe compromising is its own affair;
+   * several at once is the nation's. 0 disables the drop.
+   */
+  bochimThreshold: number;
+  /**
+   * Goods each Snare costs its holder at the start of every generation under an
+   * Oppressor — Warriors once the Goods run out, never Faith. "They shall
+   * become thorns in your sides" (Judges 2:3).
+   */
+  snareOppressionToll: number;
+  /** Warriors the Drive Out a Snare action spends to remove one Snare. */
+  snareDriveOutWarriors: number;
+  /** Glory each Snare still held costs at the end of the game. */
+  snareGloryPenalty: number;
+  /**
    * Rounds in a game. A round is a **generation**, not a season — Judges spans
    * roughly 300–410 years and measures itself in generations ("there arose
    * another generation after them who did not know the Lord", 2:10), with six
@@ -200,6 +231,12 @@ export const DEFAULT_TUNING: TuningConfig = {
   judgeGlory: 2,
   judgeGenerations: 2,
   restAfterDeliverance: true,
+  snareEnabled: true,
+  snareTributeGoods: 3,
+  bochimThreshold: 2,
+  snareOppressionToll: 1,
+  snareDriveOutWarriors: 2,
+  snareGloryPenalty: 1,
   generations: 10,
   leaderUnlockGlory: [3, 6, 9],
   botAggression: 0.55,

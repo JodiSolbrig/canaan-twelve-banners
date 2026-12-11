@@ -34,6 +34,9 @@ shipped defaults.
   worsens each round; players Cry Out with Faith to break it, which restores the
   Covenant and raises a Judge from the *least* among the tribes, followed by a
   round of rest
+- **The Snare** — every tribe but Levi left someone in its land (Judges 1). Each
+  generation you play a face-down stance toward them: Drive Them Out, or Make
+  Peace for tribute and a Snare that costs you under an Oppressor and at the end
 - Per-tribe **round income** from round 2 onward
 - **Leader upgrades** at Glory thresholds (default 3 / 6 / 9), with UI feedback
 - **Tuning** drawer for thresholds, rewards, rounds, bot aggression, and more
@@ -44,7 +47,7 @@ shipped defaults.
 | Path | Role |
 |------|------|
 | `src/engine/` | Pure rules engine (`dispatch`, create/resolve/round). See [`src/engine/README.md`](src/engine/README.md). |
-| `src/data/` | Tribe/Crisis definitions + leader implementation matrix |
+| `src/data/` | Tribe/Crisis/Oppressor/remnant definitions + leader implementation matrix |
 | `src/ui/` | React presentation; holds no rules authority |
 | `src/ai/` | Simple bot action chooser |
 | `src/config/tuning.ts` | Tunable provisional rules |
@@ -78,7 +81,8 @@ files as the rule, with the argument attached.
 The one thing that could put a row back is a *new* rule invented at the keyboard
 and not yet written down. Two of the biggest already went the other way: **The
 Cycle of the Judges** (`02`) and **Banners & Supply** (`03`) were both born in the
-prototype and folded into the design package as full sections.
+prototype and folded into the design package as full sections, and **The Snare**
+(`02`) was written into the design package in the same change that built it.
 
 Where to look for the reasoning behind a rule that reads oddly:
 
@@ -90,6 +94,8 @@ Where to look for the reasoning behind a rule that reads oddly:
 | What applies itself, and what must I spend? | `01`, after the leader progressions |
 | Why do the leader trades cost no action? | `01` §Leader trades |
 | Why is the Cry priced where it is? | `02` §Crying Out, and `src/config/tuning.ts` |
+| Which tribes have a remnant, and how sure is the source? | `02` §The Snare, and `csv/remnants.csv` |
+| Why does the Oppressor's toll never take Faith? | `02` §The Snare, *What a Snare costs* |
 
 ## Prototype notes
 
@@ -113,4 +119,5 @@ Where to look for the reasoning behind a rule that reads oddly:
   `src/config/tuning.ts`; the design package documents the same numbers in
   `markdown/03-standard-actions-and-player-aid.md`.
 - `src/data/gameData.test.ts` asserts the shipped tribe stats, income, unique
-  actions, and Crisis deck still match the CSVs — the CSVs stay authoritative.
+  actions, Crisis deck, and remnants still match the CSVs — the CSVs stay
+  authoritative.
