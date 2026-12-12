@@ -16,13 +16,14 @@
  * is hand-maintained except the rules text that has no data source (the standard
  * actions, the reference cards) and the art prompts.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_TUNING as T } from '../src/config/tuning.ts';
 import { CRISIS_CARDS, TRACK_LABELS, TRIBES } from '../src/data/gameData.ts';
 import { OPPRESSORS } from '../src/data/oppressors.ts';
 import { REMNANT_BY_TRIBE } from '../src/data/remnants.ts';
 import type { TribeId } from '../src/engine/types.ts';
+import { designCsvByTribe as byTribe, NL, readDesignCsv } from './designCsv.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'print', 'component-studio');
@@ -42,38 +43,6 @@ const OUT = join(ROOT, 'print', 'component-studio');
  * Numbers, colours and track affinities still come from the engine, so the print
  * files can never disagree with the tuned game about what anything costs.
  */
-const NL = String.fromCharCode(10);
-
-function readDesignCsv(file: string): Record<string, string>[] {
-  const text = readFileSync(join(ROOT, 'csv', file), 'utf8').replaceAll('\r\n', '\n');
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let cell = '';
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i]!;
-    if (quoted) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
-      } else cell += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ',') { row.push(cell); cell = ''; }
-    else if (ch === NL) { row.push(cell); rows.push(row); row = []; cell = ''; }
-    else cell += ch;
-  }
-  if (cell || row.length) { row.push(cell); rows.push(row); }
-
-  const headers = rows.shift()!;
-  return rows
-    .filter((r) => r.some((c) => c.trim() !== ''))
-    .map((r) => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ''])));
-}
-
-/** Index a design CSV by its Tribe column. */
-function byTribe(file: string): Record<string, Record<string, string>> {
-  return Object.fromEntries(readDesignCsv(file).map((r) => [r.Tribe!, r]));
-}
-
 const CRISIS_CSV = readDesignCsv('crisis_cards.csv');
 const PROGRESSION = byTribe('leader_progressions.csv');
 const UNIQUE = byTribe('unique_actions.csv');
