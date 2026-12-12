@@ -42,6 +42,30 @@ shipped defaults.
 - **Tuning** drawer for thresholds, rewards, rounds, bot aggression, and more
 - **Player Aid** modal with the core sequence
 
+## Playing it on a table
+
+[`rulebook/first-game.md`](rulebook/first-game.md) is the rulebook for a first
+tabletop game: four players, six tribes, level I leaders, the full ten
+generations. It is the one document written for people at a table rather than
+for the designer — short, procedural, and with no argument in it.
+
+```bash
+npm run export:rulebook   # rebuild rulebook/first-game.md
+npm run export:print      # rebuild the component data in print/
+```
+
+The rulebook is **generated**. Its numbers come from `src/config/tuning.ts`, its
+tribes and cards from `src/data/` and `csv/`, and the shape of the first game
+from `src/config/firstGame.ts`. `src/data/rulebook.test.ts` fails if the
+committed file is stale, so a tuning change cannot ship without it.
+
+A table has to settle a few things the app settles on its own — above all that
+**placement is simultaneous and secret** behind screens, where the app places in
+turn order with a running count in view. Those are listed at the end of the
+rulebook under *Rulings for the table* and kept in one place in
+`scripts/rulebook.ts` (`TABLE_RULINGS`), so none of them is mistaken for engine
+behaviour.
+
 ## Architecture
 
 | Path | Role |
@@ -51,6 +75,9 @@ shipped defaults.
 | `src/ui/` | React presentation; holds no rules authority |
 | `src/ai/` | Simple bot action chooser |
 | `src/config/tuning.ts` | Tunable provisional rules |
+| `src/config/firstGame.ts` | The first game: seats, tribes, leader cap, length |
+| `scripts/` | Balance harness and the two generators — print components and the rulebook |
+| `rulebook/` | The generated first-game rulebook |
 | `markdown/`, `csv/` | Design package (source of truth for intended rules) |
 
 ## Prototype scope

@@ -34,6 +34,11 @@ interchangeable.
 - `csv/tribe_income.csv` — Per-round income per tribe (rounds 2+)
 - `csv/remnants.csv` — The people each tribe failed to drive out, with references (the Snare)
 
+#### Rulebook (for players)
+- `rulebook/first-game.md` — The rulebook for a first tabletop game, generated
+  from this package and the tuned engine by `npm run export:rulebook`. The files
+  below explain *why* each rule is what it is; that one only says what to do.
+
 #### Markdown Rules
 - `markdown/01-tribes-and-leaders.md` — All 13 tribes + leader progressions
 - `markdown/02-crisis-cards-and-covenant.md` — Crisis deck + Covenant Meter thresholds + the Snare
